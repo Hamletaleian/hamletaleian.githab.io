@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GTM Практика — GTM-K9XSG7P9</title>
+
+    <!-- GTM: вставка у head -->
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-K9XSG7P9');
+    </script>
+    <!-- Кінець GTM head -->
+
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; }
+      header { background:#0f172a; color:#fff; padding:20px; }
+      main { max-width:900px; margin:0 auto; padding:24px; }
+      .btn { display:inline-block; background:#2563eb; color:#fff; padding:10px 14px; border-radius:8px; text-decoration:none; margin-right:8px; }
+      .btn:hover { background:#1d4ed8; }
+      .card { border:1px solid #e5e7eb; border-radius:10px; padding:16px; margin-top:16px; }
+      code { background:#f3f4f6; padding:2px 6px; border-radius:6px; }
+      footer { color:#6b7280; font-size:14px; text-align:center; padding:20px; }
+      pre { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; }
+    </style>
+  </head>
+  <body>
+    <!-- GTM: вставка одразу після <body> -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XSG7P9"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- Кінець GTM body -->
+
+    <header>
+      <h1>Сайт для практики з Google Tag Manager</h1>
+      <p>Контейнер: <code>GTM-K9XSG7P9</code></p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Події для тренування</h2>
+        <p>Кнопки нижче штовхають події у <code>dataLayer</code>.</p>
+        <a href="#" class="btn" id="btn-signup">Sign Up</a>
+        <a href="#" class="btn" id="btn-buy">Buy Now</a>
+        <a href="#" class="btn" id="btn-download">Download</a>
+      </section>
+
+      <section class="card">
+        <h2>Форма (submit)</h2>
+        <form id="contact-form">
+          <p><label>Ім'я<br><input type="text" name="name" required></label></p>
+          <p><label>Email<br><input type="email" name="email" required></label></p>
+          <button class="btn" type="submit">Надіслати</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Поточний dataLayer</h2>
+        <pre id="dl-view" style="white-space:pre-wrap;"></pre>
+      </section>
+    </main>
+
+    <footer>
+      Практика GTM • Контейнер GTM-K9XSG7P9
+    </footer>
+
+    <script>
+      // Ініціалізація dataLayer
+      window.dataLayer = window.dataLayer || [];
+
+      function pushAndRender(obj) {
+        window.dataLayer.push(obj);
+        const view = document.getElementById('dl-view');
+        view.textContent = JSON.stringify(window.dataLayer, null, 2);
+      }
+
+      // Подія перегляду сторінки
+      pushAndRender({
+        event: 'page_view',
+        page: {
+          url: location.href,
+          path: location.pathname,
+          title: document.title
+        }
+      });
+
+      // Клік-події
+      document.getElementById('btn-signup').addEventListener('click', function(e){
+        e.preventDefault();
+        pushAndRender({ event: 'cta_click', cta_id: 'signup', cta_text: 'Sign Up' });
+      });
+
+      document.getElementById('btn-buy').addEventListener('click', function(e){
+        e.preventDefault();
+        pushAndRender({ event: 'cta_click', cta_id: 'buy', cta_text: 'Buy Now', value: 49.99, currency: 'USD' });
+      });
+
+      document.getElementById('btn-download').addEventListener('click', function(e){
+        e.preventDefault();
+        pushAndRender({ event: 'cta_click', cta_id: 'download', cta_text: 'Download', file: 'guide.pdf' });
+      });
+
+      // Сабміт форми
+      document.getElementById('contact-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        pushAndRender({
+          event: 'form_submit',
+          form_id: 'contact-form',
+          fields: { name: fd.get('name') || null, email: fd.get('email') || null }
+        });
+        alert('Дані форми відправлено (демо). Перевірте dataLayer та GTM Preview.');
+        e.target.reset();
+      });
+
+      // Приклади e-commerce подій (для консолі):
+      // dataLayer.push({event:'view_item', item_id:'SKU123', price:99.9});
+      // dataLayer.push({event:'add_to_cart', item_id:'SKU123', qty:1});
+      // dataLayer.push({event:'purchase', transaction_id:'T-10001', value:99.9, currency:'USD'});
+    </script>
+  </body>
+</html>
